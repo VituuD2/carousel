@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: 12 12 14;
+  --foreground: 245 245 245;
+  --card: 20 20 23;
+  --card-foreground: 245 245 245;
+  --muted: 38 38 43;
+  --muted-foreground: 164 164 171;
+  --border: 48 48 54;
+  --input: 48 48 54;
+  --primary: 250 250 250;
+  --primary-foreground: 12 12 14;
+  --accent: 36 36 40;
+  --accent-foreground: 245 245 245;
+  --destructive: 239 68 68;
+  --ring: 212 212 216;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.08), transparent 32rem),
+    radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.08), transparent 28rem),
+    rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.page-enter {
+  animation: page-in 180ms ease-out both;
+}
+
+.loading-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-shimmer::after {
+  animation: shimmer 1.2s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.media-checkerboard {
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.045) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.045) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.045) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.045) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
